@@ -19,6 +19,7 @@
     "snippets",
     "settings",
     "spec",
+    "test/integration",
     "THIRD_PARTY_NOTICES"
   ],
   "engines": {
@@ -36,7 +37,7 @@
     "url": "https://github.com/lumine-code/language-ruby-on-rails/issues"
   },
   "scripts": {
-    "test": "lumine --test spec",
+    "test": "lumine --test test/integration",
     "lint": "eslint . --max-warnings 0",
     "format": "prettier --write .",
     "format:check": "prettier --check ."

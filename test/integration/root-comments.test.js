@@ -1,7 +1,8 @@
+const { describe, beforeEach, afterEach, it } = require("node:test");
+const assert = require("node:assert/strict");
 describe("ERB host comments with generic source defaults", () => {
   let editor;
   beforeEach(async () => {
-    jasmine.useRealClock();
     for (const name of ["language-javascript", "language-ruby", "language-sql"]) {
       if (lumine.packages.getLoadedPackage(name)) {
         await lumine.packages.deactivatePackage(name);
@@ -22,16 +23,16 @@ describe("ERB host comments with generic source defaults", () => {
       editor.setGrammar(lumine.grammars.grammarForScopeName(scope));
       editor.setText("value");
       await editor.whenGrammarSettled();
-      expect(await editor.getCommentDelimitersForBufferPosition([0, 0])).toEqual({
+      assert.deepEqual(await editor.getCommentDelimitersForBufferPosition([0, 0]), {
         line,
         block: ["/*", "*/"],
       });
       await editor.toggleLineCommentsForBufferRows(0, 0);
       await editor.whenGrammarSettled();
-      expect(editor.getText()).toBe(line + " value");
+      assert.equal(editor.getText(), line + " value");
       await editor.toggleLineCommentsForBufferRows(0, 0);
       await editor.whenGrammarSettled();
-      expect(editor.getText()).toBe("value");
+      assert.equal(editor.getText(), "value");
     });
     it("retains native Ruby comments inside " + scope, async () => {
       await lumine.packages.activatePackage("language-ruby");
@@ -39,8 +40,8 @@ describe("ERB host comments with generic source defaults", () => {
       editor.setText("<% value %>");
       await editor.whenGrammarSettled();
       const delimiters = await editor.getCommentDelimitersForBufferPosition([0, 4]);
-      expect(delimiters.line).toBe("#");
-      expect(delimiters.block).toBeUndefined();
+      assert.equal(delimiters.line, "#");
+      assert.equal(delimiters.block, undefined);
     });
   }
 });
